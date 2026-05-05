@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Modern College Management System - Efficiently manage students, faculty, and courses.">
+    <title>EduManage | Modern College Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <!-- Login Overlay -->
+    <div id="login-overlay" class="login-overlay">
+        <div class="login-card">
+            <div class="login-header">
+                <h1>EduManage</h1>
+                <p>Welcome back! Please login to your account.</p>
+            </div>
+            <div id="login-form">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="login-email" class="form-input" placeholder="email address" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" class="form-input" placeholder="password" autocomplete="off">
+                </div>
+                <button onclick="handleMainLogin()" class="login-button">Login</button>
+                <p id="login-error" class="error-message">Invalid email or password.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container" style="display: none;">
+        <!-- Main Content (Left) -->
+        <main class="main-content">
+            <header>
+                <div class="header-title">
+                    <h2 id="current-page-title">Dashboard</h2>
+                </div>
+                <div class="user-profile">
+                    <div class="user-info">
+                        <p style="font-weight: 600; font-size: 0.9rem;">Siri Nandini</p>
+                        <p style="color: var(--text-muted); font-size: 0.75rem;">Administrator</p>
+                    </div>
+                    <div class="user-avatar">SN</div>
+                </div>
+            </header>
+
+            <!-- Sections Container -->
+            <div id="sections-container">
+                
+                <!-- Dashboard Section -->
+                <section id="dashboard" class="content-section active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Total Students</h3>
+                            <p class="value">2,450</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Faculty</h3>
+                            <p class="value">124</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Active Courses</h3>
+                            <p class="value">15</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Students Section -->
+                <section id="students" class="content-section">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Total Students</h3>
+                            <p class="value">2,450</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Today's Attendance</h3>
+                            <p class="value">93%</p>
+                        </div>
+                    </div>
+                    <div class="card" style="background: white; padding: 2rem; border-radius: 16px; border: 1px solid var(--border-color); margin-top: 2rem;">
+                        <p>Student list and search functionality will appear here.</p>
+                    </div>
+                </section>
+
+                <!-- Faculty Section -->
+                <section id="faculty" class="content-section">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Total Faculty</h3>
+                            <p class="value">124</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Today's Attendance</h3>
+                            <p class="value">96%</p>
+                        </div>
+                    </div>
+                    <div class="card" style="background: white; padding: 2rem; border-radius: 16px; border: 1px solid var(--border-color); margin-top: 2rem;">
+                        <p>Faculty directory and department management.</p>
+                    </div>
+                </section>
+
+                <!-- Courses Section -->
+                <section id="courses" class="content-section">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Total UG Courses</h3>
+                            <p class="value">10</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total PG Courses</h3>
+                            <p class="value">5</p>
+                        </div>
+                    </div>
+                    
+                    <h3 class="courses-header">Undergraduate (UG) Courses</h3>
+                    <div class="courses-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
+                        <div class="course-box stat-card" onclick="openCourseDetails('B.Tech CSE', 450, 25, '89%')" style="cursor: pointer; text-align: center;">
+                            <h3>CSE</h3>
+                            <p class="view-details-link">View Details</p>
+                        </div>
+                        <div class="course-box stat-card" onclick="openCourseDetails('B.Tech CSE-AIML', 120, 10, '92%')" style="cursor: pointer; text-align: center;">
+                            <h3>CSE-AIML</h3>
+                            <p class="view-details-link">View Details</p>
+                        </div>
+                        <div class="course-box stat-card" onclick="openCourseDetails('B.Tech CSE-AIDS', 180, 15, '95%')" style="cursor: pointer; text-align: center;">
+                            <h3>CSE-AIDS</h3>
+                            <p class="view-details-link">View Details</p>
+                        </div>
+                        <div class="course-box stat-card" onclick="openCourseDetails('B.Tech IT', 150, 12, '90%')" style="cursor: pointer; text-align: center;">
+                            <h3>IT</h3>
+                            <p class="view-details-link">View Details</p>
+                        </div>
+                        <div class="course-box stat-card" onclick="openCourseDetails('B.Tech ECE', 200, 18, '88%')" style="cursor: pointer; text-align: center;">
+                            <h3>ECE</h3>
+                            <p class="view-details-link">View Details</p>
+                        </div>
+                        <div class="course-box stat-card" onclick="openCourseDetails('B.Tech EEE', 140, 14, '87%')" style="cursor: pointer; text-align: center;">
+                            <h3>EEE</h3>
+                            <p class="view-details-link">View Details</p>
+                        </div>
+                        <div class="course-box stat-card" onclick="openCourseDetails('B.Tech MECH', 160, 16, '85%')" style="cursor: pointer; text-align: center;">
+                            <h3>MECH</h3>
+                            <p class="view-details-link">View Details</p>
+                        </div>
+                        <div class="course-box stat-card" onclick="openCourseDetails('B.Tech CIVIL', 130, 13, '84%')" style="cursor: pointer; text-align: center;">
+                            <h3>CIVIL</h3>
+                            <p class="view-details-link">View Details</p>
+                        </div>
+                        <div class="course-box stat-card" onclick="openCourseDetails('B.Tech Chemical', 100, 10, '86%')" style="cursor: pointer; text-align: center;">
+                            <h3>Chemical</h3>
+                            <p class="view-details-link">View Details</p>
+                        </div>
+                        <div class="course-box stat-card" onclick="openCourseDetails('B.Tech Robotics', 80, 8, '91%')" style="cursor: pointer; text-align: center;">
+                            <h3>Robotics</h3>
+                            <p class="view-details-link">View Details</p>
+                        </div>
+                    </div>
+
+                    <h3 class="courses-header">Postgraduate (PG) Courses</h3>
+                    <div class="courses-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem;">
+                        <div class="course-box stat-card" onclick="openCourseDetails('M.Tech AI & DS', 40, 5, '98%')" style="cursor: pointer; text-align: center;">
+                            <h3>M.Tech AI & DS</h3>
+                            <p class="view-details-link">View Details</p>
+                        </div>
+                        <div class="course-box stat-card" onclick="openCourseDetails('M.Tech VLSI', 30, 4, '95%')" style="cursor: pointer; text-align: center;">
+                            <h3>M.Tech VLSI</h3>
+                            <p class="view-details-link">View Details</p>
+                        </div>
+                        <div class="course-box stat-card" onclick="openCourseDetails('M.Tech Structural Eng', 35, 4, '94%')" style="cursor: pointer; text-align: center;">
+                            <h3>M.Tech Structural Eng</h3>
+                            <p class="view-details-link">View Details</p>
+                        </div>
+                        <div class="course-box stat-card" onclick="openCourseDetails('M.Tech Power Systems', 25, 3, '92%')" style="cursor: pointer; text-align: center;">
+                            <h3>M.Tech Power Systems</h3>
+                            <p class="view-details-link">View Details</p>
+                        </div>
+                        <div class="course-box stat-card" onclick="openCourseDetails('M.Tech Thermal Eng', 20, 3, '90%')" style="cursor: pointer; text-align: center;">
+                            <h3>M.Tech Thermal Eng</h3>
+                            <p class="view-details-link">View Details</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Course Details Sub-Section -->
+                <section id="course-details" class="content-section">
+                    <div style="display: flex; align-items: center; margin-bottom: 2rem;">
+                        <button onclick="document.querySelector('[data-section=\'courses\']').click()" style="background: none; border: none; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; gap: 0.5rem; font-size: 1rem;"><i data-lucide="arrow-left"></i> Back to Courses</button>
+                    </div>
+                    <h1 id="detail-course-name" style="margin-bottom: 2rem;">Course Name</h1>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Number of Students</h3>
+                            <p class="value" id="detail-students">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Number of Faculty</h3>
+                            <p class="value" id="detail-faculty">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Pass % (Last 3 Yrs)</h3>
+                            <p class="value" id="detail-pass">0%</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Attendance Section -->
+                <section id="attendance" class="content-section">
+                    <div id="attendance-login">
+                        <div class="card" style="background: white; padding: 2rem; border-radius: 16px; border: 1px solid var(--border-color); max-width: 400px; margin: 0 auto; text-align: center;">
+                            <h2 style="margin-bottom: 1.5rem;">Faculty Login</h2>
+                            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Please login to update attendance.</p>
+                            <input type="text" placeholder="email address" style="width: 100%; padding: 0.75rem; margin-bottom: 1rem; border: 1px solid var(--border-color); border-radius: 8px; outline: none;">
+                            <input type="password" placeholder="password" style="width: 100%; padding: 0.75rem; margin-bottom: 1.5rem; border: 1px solid var(--border-color); border-radius: 8px; outline: none;">
+                            <button onclick="document.getElementById('attendance-login').style.display='none'; document.getElementById('attendance-update').style.display='block';" style="width: 100%; padding: 0.75rem; background: var(--primary-blue); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.3s;">Login</button>
+                        </div>
+                    </div>
+                    
+                    <div id="attendance-update" style="display: none;">
+                        <h1 style="margin-bottom: 2rem;">Update Attendance</h1>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                            <div class="card" style="background: white; padding: 2rem; border-radius: 16px; border: 1px solid var(--border-color);">
+                                <h3 style="margin-bottom: 1.5rem;">Update Student Attendance</h3>
+                                <select style="width: 100%; padding: 0.75rem; margin-bottom: 1rem; border: 1px solid var(--border-color); border-radius: 8px; outline: none;">
+                                    <option>Select Course</option>
+                                    <option>B.Tech Computer Science</option>
+                                    <option>B.Sc Physics</option>
+                                    <option>MBA</option>
+                                </select>
+                                <button style="width: 100%; padding: 0.75rem; background: var(--primary-blue); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">Load Students</button>
+                            </div>
+                            <div class="card" style="background: white; padding: 2rem; border-radius: 16px; border: 1px solid var(--border-color); text-align: center;">
+                                <h3 style="margin-bottom: 1.5rem;">Update Your Attendance</h3>
+                                <p style="margin-bottom: 1.5rem; color: var(--text-muted);">Mark your attendance for today.</p>
+                                <button style="padding: 0.75rem 2rem; background: #10b981; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.3s;" onclick="alert('Attendance marked successfully!');">Mark Present</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <!-- Sidebar (Right) -->
+        <aside class="sidebar">
+            <div class="logo-section">
+                <h1>EduManage</h1>
+            </div>
+            <nav class="nav-menu">
+                <a href="#dashboard" class="nav-item active" data-section="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#students" class="nav-item" data-section="students">
+                    <i data-lucide="users"></i>
+                    <span>Students</span>
+                </a>
+                <a href="#faculty" class="nav-item" data-section="faculty">
+                    <i data-lucide="user-check"></i>
+                    <span>Faculty</span>
+                </a>
+                <a href="#courses" class="nav-item" data-section="courses">
+                    <i data-lucide="book-open"></i>
+                    <span>Courses</span>
+                </a>
+                <a href="#attendance" class="nav-item" data-section="attendance">
+                    <i data-lucide="calendar-check"></i>
+                    <span>Attendance</span>
+                </a>
+                <a href="#logout" class="nav-item" data-section="logout">
+                    <i data-lucide="log-out"></i>
+                    <span>Logout</span>
+                </a>
+            </nav>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
